@@ -1,0 +1,64 @@
+# =============================================================================
+# Git Ignore Configuration for Portfolio Volatility Forecasting
+# =============================================================================
+
+# --- Byte-compiled / Optimized Python Files ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# --- Jupyter Notebook Artifacts ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# --- Distribution / Packaging ---
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Operating System Files ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# --- IDEs and Editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Data Directory ---
+# The pipeline automatically downloads and caches data if not found.
+# If you wish to commit cached CSV data to GitHub, uncomment the lines below:
+# !data/*.csv
+# Otherwise, we keep the data/ directory structure tracked via .gitkeep:
+data/*.csv
+!data/.gitkeep
+
+# --- Figures ---
+# Keep figures directory tracked:
+!figures/.gitkeep
