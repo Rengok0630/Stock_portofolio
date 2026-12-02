@@ -38,6 +38,7 @@ portfolio-volatility-forecasting/
 │   ├── walk_forward.py                  # Expanding-window split generator with purging gap
 │   ├── features.py                      # Multi-scale volatility, VRP, correlation & volume features
 │   ├── models.py                        # Historical, EWMA, HAR, Ridge, Random Forest, XGBoost, GARCH
+│   ├── neural.py                        # RNN / GRU / LSTM sequence models with their own walk-forward runner
 │   ├── bias_correction.py               # Causal expanding-window Jensen's inequality correction
 │   └── backtest.py                      # Volatility-targeting allocation strategy & metrics
 ├── main.py                              # End-to-end command-line pipeline execution script
@@ -123,6 +124,7 @@ Because consecutive 21-day forecasts share 20 overlapping days, forecast errors 
 5. **Random Forest Regressor**: 300 shallow trees (`min_samples_leaf=20`, `max_features=0.5`).
 6. **XGBoost Regressor**: 300 gradient boosted trees (`max_depth=3`, `learning_rate=0.03`, `subsample=0.8`).
 7. **GARCH(1,1)**: Bollerslev's GARCH with Student-t innovations refitted on the walk-forward schedule.
+8. **RNN, GRU and LSTM** (`src/neural.py`): single-layer recurrent networks (32 units) reading a 63-day window of all 12 features, plus a linear path from today's features so they can extrapolate to unseen volatility levels. Purged validation split for early stopping, in-fold scaling, 5-seed ensemble, retrained from scratch every fold. The three share everything except the recurrent cell (no gates, 2 gates, 3 gates + cell state).
 
 ---
 

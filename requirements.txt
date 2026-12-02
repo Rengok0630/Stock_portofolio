@@ -13,6 +13,7 @@ arch>=7.0.0
 # Machine Learning
 scikit-learn>=1.4.0
 xgboost>=2.0.0
+torch>=2.6.0
 
 # Visualization and Formatting
 matplotlib>=3.8.0

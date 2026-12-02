@@ -62,3 +62,8 @@ data/*.csv
 # --- Figures ---
 # Keep figures directory tracked:
 !figures/.gitkeep
+
+# --- Reports (kept local, not committed) ---
+*.pdf
+*.docx
+output/

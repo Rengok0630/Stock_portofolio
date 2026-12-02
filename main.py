@@ -45,6 +45,7 @@ from src.models import (
     historical_vol,
     run_garch_walk_forward,
 )
+from src.neural import walk_forward_predict_rnn, DISPLAY_NAMES
 from src.metrics import score, qlike_daily, dm_table
 from src.bias_correction import bias_correct
 from src.analysis import (
@@ -137,6 +138,13 @@ def run_phase_4_5() -> Tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
         forecasts[name] = fc
         print(f"  -> {name:22s} completed in {time.time() - t0:5.1f}s")
 
+    # Recurrent sequence models: need the full feature history, so they use their own runner
+    for cell in ["rnn", "gru", "lstm"]:
+        name = DISPLAY_NAMES[cell]
+        t0 = time.time()
+        forecasts[name] = walk_forward_predict_rnn(X, y, cell, min_train=MIN_TRAIN, step=STEP, gap=GAP)
+        print(f"  -> {name:22s} completed in {time.time() - t0:5.1f}s")
+
     forecasts_df = pd.DataFrame(forecasts)
     actual = y.loc[forecasts_df.index]
 
@@ -218,7 +226,7 @@ def run_phase_6_7_8(
     print(bias_diag.to_string())
 
     # 6. Best ML Model Selection & Flagship Chart
-    ml_models = [m for m in ["Random Forest", "XGBoost", "Ridge (all features)"] if m in corrected_df.columns]
+    ml_models = [m for m in ["Random Forest", "XGBoost", "Ridge (all features)", "RNN", "GRU", "LSTM"] if m in corrected_df.columns]
     best_ml = final_results.loc[ml_models]["QLIKE"].idxmin()
     print(f"\nTop Performing Machine Learning Model: {best_ml}")
     generate_headline_forecast_plot(actual, corrected_df, best_ml_name=best_ml, save_fig=True)
