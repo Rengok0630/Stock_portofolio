@@ -32,20 +32,26 @@ from src.config import (
     GAP,
     FORCE_REFRESH,
 )
+
+# phase 1
 from src.data_loader import load_raw_data, prepare_returns_dataset
+# phase 2
 from src.eda import generate_all_eda_plots, run_stationarity_tests, compute_rolling_volatility
+# phase 3
 from src.walk_forward import (
     compute_target_realized_volatility,
     walk_forward_predict,
     generate_results_table,
 )
+# phase 4-5
 from src.features import prepare_feature_dataset
 from src.models import (
     MODELS_REGISTRY,
-    historical_vol,
-    run_garch_walk_forward,
+    historical_vol, # phase 3
+    run_garch_walk_forward, # phase 6+
 )
 from src.neural import walk_forward_predict_rnn, DISPLAY_NAMES
+# phase 6+
 from src.metrics import score, qlike_daily, dm_table
 from src.bias_correction import bias_correct
 from src.analysis import (

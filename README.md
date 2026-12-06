@@ -144,16 +144,17 @@ $$\text{Exposure}_t = \min\left(1.5, \frac{\sigma_{\text{target}}}{\hat{\sigma}_
 
 ### 1. Clone & Set Up Environment
 ```bash
+
 # Clone the repository
-git clone https://github.com/your-username/portfolio-volatility-forecasting.git
-cd portfolio-volatility-forecasting
+git clone https://github.com/Rengok0630/Stock_portofolio
+cd Stock_portofolio
 
 # Create a virtual environment
 python -m venv .venv
 
 # Activate virtual environment
 # Windows (PowerShell):
-.venv\Scripts\Activate.ps1
+.venv\Scripts\activate
 # macOS/Linux:
 source .venv/bin/activate
 
