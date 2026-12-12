@@ -1,0 +1,3 @@
+torchvision
+chronos-forecasting
+timesfm[torch]
