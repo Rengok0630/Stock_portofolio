@@ -1,35 +1,29 @@
 # 21-Day Portfolio Volatility Forecasting: Machine Learning vs. Econometric Benchmarks
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Framework: Scikit-Learn | XGBoost | ARCH](https://img.shields.io/badge/Frameworks-Scikit--Learn%20%7C%20XGBoost%20%7C%20ARCH-orange.svg)](#models-evaluated)
-[![Validation: Walk-Forward with Purging Gap](https://img.shields.io/badge/Validation-Walk--Forward%20(Purged)-green.svg)](#validation-strategy)
-
 An end-to-end quantitative finance and machine learning framework for forecasting **21-day forward realized volatility** of an equal-weight equity portfolio. The project compares traditional econometric benchmarks against machine learning architectures under strict walk-forward cross-validation, asymmetric loss metrics (**QLIKE**), statistical hypothesis testing (**Diebold-Mariano**), and an economic **volatility-targeting overlay backtest**.
 
 ---
 
 ## 📌 Research Question
 
-> **Can non-linear machine learning models (Random Forest, XGBoost) and regularized linear models (Ridge) forecast 21-day-ahead realized portfolio volatility more accurately than classic econometrics (Historical, RiskMetrics EWMA, Corsi's HAR, and Bollerslev's GARCH), as evaluated by QLIKE and MAE under walk-forward validation with purging?**
+> **Can machine learning (Ridge, Random Forest, XGBoost), recurrent neural networks (RNN, GRU, LSTM) and time-series foundation models (Chronos-2, TimesFM) forecast 21-day-ahead realized portfolio volatility more accurately than classic econometrics (Historical, RiskMetrics EWMA, Corsi's HAR, and Bollerslev's GARCH), as evaluated by QLIKE and MAE under walk-forward validation with purging?**
 
 ---
 
 ## 🏗️ Project Architecture & Repository Structure
 
 ```
-portfolio-volatility-forecasting/
+Stock_portofolio/
 ├── data/                                # Cached raw quotes, returns, features, and forecasts
-│   └── .gitkeep
 ├── figures/                             # Generated diagnostic plots and headline charts
-│   └── .gitkeep
 ├── notebooks/                           # Interactive Jupyter notebooks for step-by-step exploration
 │   ├── 01_data_setup.ipynb              # Phase 1: Data download, cleaning & portfolio construction
 │   ├── 02_eda.ipynb                     # Phase 2: Stylized financial facts, fat tails & stationarity
 │   ├── 03_evaluation.ipynb              # Phase 3: Evaluation plan, QLIKE & walk-forward engine
 │   ├── 04_features_models.ipynb         # Phases 4 & 5: Feature engineering, leakage test & models
-│   └── 05_analysis_backtest.ipynb       # Phases 6, 7 & 8: Regimes, GARCH, DM tests & backtest
-├── src/                                 # Modular, production-grade Python package
+│   ├── 05_analysis_backtest.ipynb       # Phases 6, 7 & 8: Regimes, GARCH, DM tests & backtest
+│   └── merged_145.ipynb                 # Full pipeline incl. neural & foundation models (main results)
+├── src/                                 # Python package with the pipeline code
 │   ├── __init__.py
 │   ├── config.py                        # Centralized configurations, asset tickers, and constants
 │   ├── data_loader.py                   # Market data downloading, caching & portfolio rebalancing
@@ -42,8 +36,7 @@ portfolio-volatility-forecasting/
 │   ├── bias_correction.py               # Causal expanding-window Jensen's inequality correction
 │   └── backtest.py                      # Volatility-targeting allocation strategy & metrics
 ├── main.py                              # End-to-end command-line pipeline execution script
-├── requirements.txt                     # Pinned dependencies
-├── .gitignore                           # Git configuration ignoring cache & OS artifacts
+├── requirements.txt                     # Dependencies
 └── README.md                            # Project documentation
 ```
 
@@ -125,6 +118,7 @@ Because consecutive 21-day forecasts share 20 overlapping days, forecast errors 
 6. **XGBoost Regressor**: 300 gradient boosted trees (`max_depth=3`, `learning_rate=0.03`, `subsample=0.8`).
 7. **GARCH(1,1)**: Bollerslev's GARCH with Student-t innovations refitted on the walk-forward schedule.
 8. **RNN, GRU and LSTM** (`src/neural.py`): single-layer recurrent networks (32 units) reading a 63-day window of all 12 features, plus a linear path from today's features so they can extrapolate to unseen volatility levels. Purged validation split for early stopping, in-fold scaling, 5-seed ensemble, retrained from scratch every fold. The three share everything except the recurrent cell (no gates, 2 gates, 3 gates + cell state).
+9. **Foundation models** (`notebooks/merged_145.ipynb`): Chronos-2 (zero-shot, with covariates, and LoRA fine-tuned) and TimesFM 2.5, using a 512-day context.
 
 ---
 
@@ -144,7 +138,6 @@ $$\text{Exposure}_t = \min\left(1.5, \frac{\sigma_{\text{target}}}{\hat{\sigma}_
 
 ### 1. Clone & Set Up Environment
 ```bash
-
 # Clone the repository
 git clone https://github.com/Rengok0630/Stock_portofolio
 cd Stock_portofolio
@@ -193,35 +186,6 @@ jupyter notebook notebooks/
 
 ---
 
-## 📋 How to Commit to GitHub
-
-When you are ready to push this project to your GitHub account:
-
-```bash
-# Initialize git repository (if not already initialized)
-git init
-
-# Stage all files
-git add .
-
-# Verify staged files
-git status
-
-# Commit
-git commit -m "feat: complete 21-day portfolio volatility forecasting framework"
-
-# Link to your remote GitHub repository
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-
-# Push to GitHub
-git push -u origin main
-```
-
----
-
-## 📜 Educational Disclaimer & License
+## 📜 Disclaimer
 
 *This repository is created for educational, quantitative research, and portfolio evaluation purposes. It does not constitute investment advice or trading recommendations.*
-
-Distributed under the **MIT License**. See `LICENSE` for details.
